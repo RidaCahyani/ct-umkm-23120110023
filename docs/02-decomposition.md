@@ -119,7 +119,7 @@ flowchart TD
     B --> B1["2.1 Tentukan janji selesai"]
     B --> B2["2.2 Perbarui status cucian"]
     B1 --> B11["2.1.1 Tentukan tanggal selesai reguler dan batas jam express"]
-    B2 --> B22["2.2.1 Ubah status: diterima, dicuci, disetrika, siap diambil"]
+    B2 --> B21["2.2.1 Ubah status: diterima, dicuci, disetrika, siap diambil"]
     C --> C1["3.1 Pelanggan mengetahui status"]
     C --> C2["3.2 Serahkan cucian ke pelanggan"]
     C1 --> C11["3.1.1 Cari order dengan kode lalu tampilkan status (FW3)"]
@@ -130,6 +130,6 @@ flowchart TD
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| 1. `Penerimaan cucian` | `N1: Pernah salah menulis berat (2,6 kg jadi 6,2 kg). N2, N3: Hanya diberi nota kertas saja yang bertulis nama tanpa kode.` |
+| 2. `Pengerjaan dan janji` | `N1: Mesin antre menyebabkan cucian telat selesai dan pemilik lupa mengabari pelanggan. N2: Pelanggan tidak tahu status proses 9sedang antre, dicuci, atau disetrika).` |
+| 3. `Pemberitahuan status dan pengambilan` | `N1: Ada 7 pelanggan bertanya status dalam sehari; chat baru dibalas 40 menit karena sibuk. N2: Harus chat 3 kali untuk tahu kepastian selesai. N3: Terpaksa datang langsung karena tidak punya nomor WA.` |
