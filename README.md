@@ -32,13 +32,13 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 
 Pilih satu jalur: **minimal 3 narasumber** atau **minimal 20 data transaksi**. Detail dan contoh ada di [`docs/01-data-lapangan.md`](docs/01-data-lapangan.md).
 
-Jalur yang saya pilih: `<isi: narasumber / transaksi>`
+Jalur yang saya pilih: `narasumber`
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `<isi: misalnya pemilik usaha laundry dekat kampus>` | `<isi: UMKM sejenis kasus saya>` | `tatap muka, PTS−4` | `<isi: belum / selesai, lihat docs/01>` |
-| N2 | `<isi: peran>` | `<isi: hubungan>` | `chat whatsapp, PTS-04` | `<isi: realisasi>` |
-| N3 | `<isi: peran>` | `<isi: hubungan>` | `chat whatsapp, PTS-04` | `<isi: realisasi>` |
+| N1 | `pemilik` | `pemilik UMKM sejenis kasus saya` | `tatap muka, PTS−4` | `selesai, lihat docs/01` |
+| N2 | `pelanggan tetap` | `Pengguna layanan laundry` | `chat whatsapp, PTS-04` | `selesai, lihat docs/01` |
+| N3 | `pelanggan langganan` | `Pengguna layanan laundry` | `chat whatsapp, PTS-04` | `selesai, lihat docs/01` |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 
