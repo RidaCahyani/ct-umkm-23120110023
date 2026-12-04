@@ -96,9 +96,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | `input order` |
+| FW2 | `harga per kg + layanan express` |
+| FW3 | `cek status pakai kode order` |
 
 ### 5.2 Pohon masalah
 
