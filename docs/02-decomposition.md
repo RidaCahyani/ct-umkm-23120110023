@@ -114,16 +114,16 @@ flowchart TD
     A --> A2["1.2 Hitung biaya"]
     A --> A3["1.3 Beri kode order"]
     A1 --> A11["1.1.1 Simpan nama, berat, jenis layanan, dan tanggal masuk (FW1)"]
-    A1 --> A12["1.2.1 Hitung berat x tarif per kg plus tambahan express (FW2)"]
-    A1 --> A13["1.3.1 Buat kode unik untuk setiap order (FW3)"]
+    A2 --> A12["1.2.1 Hitung berat x tarif per kg plus tambahan express (FW2)"]
+    A3 --> A13["1.3.1 Buat kode unik untuk setiap order (FW3)"]
     B --> B1["2.1 Tentukan janji selesai"]
     B --> B2["2.2 Perbarui status cucian"]
     B1 --> B11["2.1.1 Tentukan tanggal selesai reguler dan batas jam express"]
-    B1 --> B12["2.2.1 Ubah status: diterima, dicuci, disetrika, siap diambil"]
+    B2 --> B12["2.2.1 Ubah status: diterima, dicuci, disetrika, siap diambil"]
     C --> C1["3.1 Pelanggan mengetahui status"]
     C --> C2["3.2 Serahkan cucian ke pelanggan"]
     C1 --> C11["3.1.1 Cari order dengan kode lalu tampilkan status (FW3)"]
-    C1 --> C12["3.2.1 Cocokkan kode order dengan fisik cucian"]
+    C2 --> C12["3.2.1 Cocokkan kode order dengan fisik cucian"]
 ```
 
 ### 5.3 Bukti setiap cabang tingkat 1
