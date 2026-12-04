@@ -25,7 +25,7 @@ Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendir
 | Jenis UMKM | `Laundry Kiloan` |
 | Kelompok kasus | `Antrean & status order` |
 | Masalah utama (bank kasus) | `Pelanggan terus bertanya status cucian lewat chat` |
-| Masalah utama (kalimatku) | `Pemilik laundry kehilangan banyak waktu kerja karena harus membalas chat pelanggan yang menanyakan status cucian satu per satu, terutama sore hari saat banyak cucian selesai dan pelanggan mulai bertanya kapan bisa diambil.` |
+| Masalah utama (kalimatku) | `Pelanggan laundry terus menanyakan status cucian lewat chat dan telepon, sehingga pemilik kehilangan waktu kerja untuk membalasnya, terutama di pagi dan siang hari saat banyak cucian jatuh tempo.` |
 | Tantangan Bonus | `Tombol kirim notifikasi via link wa.me dengan template pesan otomatis` |
 
 ## 3. Data lapangan: rencana dan realisasi
