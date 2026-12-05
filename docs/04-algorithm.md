@@ -268,10 +268,14 @@ CEK_STATUS(kodeOrder)
 
 ### Uji tangan: FW `<isi: nomor FW yang paling rumit>`
 
-Input yang dicoba: `<isi>`
+Input yang dicoba: `beratKg = 3.5, kodeLayanan = "EXP" (tarif dasar 6000, express 10000)`
 
-| Langkah | `<variabel 1>` | `<variabel 2>` |
-|---|---|---|
-| `<isi>` | | |
+| Langkah | `beratKg` | `kodeLayanan` | `totalHarg` |
+|---|---|---|---|
+| `Baca input` | `3.5` | `"EXP"` | `-` |
+| `Cek berat > 0? (Ya)` | `3.5` | `"EXP"` | `-` |
+| `Hitung tarif dasar: 3.5 * 6000` | `3.5` | `"EXP"` | `21000` |
+| `Cek layanan == "EXP"? (Ya)` | `3.5` | `"EXP"` | `21000` |
+| `Tambah biaya express: 21000 + (3.5 * 10000)` | `3.5` | `"EXP"` | `56000` |
 
-Output: `<isi>`
+Output: `totalHarga = 56000`
