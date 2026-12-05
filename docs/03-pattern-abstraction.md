@@ -155,7 +155,7 @@ erDiagram
         date janjiSelesai
         string status
         int totalHarga
-    }}
+    }
 ```
 
 Hubungan antarentitas (satu kalimat): `Satu LAYANAN dipakai oleh banyak ORDER, dan setiap ORDER memakai tepat satu LAYANAN`
