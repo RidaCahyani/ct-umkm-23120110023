@@ -143,7 +143,7 @@ Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan d
 
 ### FW1 · `Input Order`
 
-**Input:** `namaPelanggan (teks), noWa (teks), beratKg (angka), kodeLayanan (teks)`
+**Input:** `namaPelanggan (teks), noWa (teks), beratKg (angka), kodeLayanan (teks), tglMasuk (tanggal)`
 **Output:** `Objek ORDER baru yang tersimpan (dengan kodeOrder otomatis dan status awal "diterima) atau pesan galat`
 
 **Flowchart**
