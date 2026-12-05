@@ -128,9 +128,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | `Status cucian ditanyakan berulang lewat chat karena pelanggan hanya punya nota.` | `3 dari 3 kejadian tanya status yang diceritakan pemilik berisi chat berulang. 1 dari 3 narasumber (N3) tidak chat karena tidak punya nomor pemilik.` | `N1, N2, N3` | `FW3 cek status pakai kodeOrder. Atribut status.` |
+| P2 | `Sistem nota kertas manual rentan menyebabkan kesalahan pencatatan salah hitung berat dan data hilang.` | `2 dari 3 narasumber mengalami masalah nota kertas.` | `N1, N3 ` | `FW1 membuat kodeOrder unik (PK), bukan nama sebagai pengenal.` |
+| P3 | `Layanan express tetap memicu kecemasan dan chat berulang karena estimasi waktu tidak transparan.` | `2 dari 3 narasumber (N1, N2) menyebut layanan express memicu banyak pertanyaan status.` | `N1, N2` | `FW2 harga per kg + layanan express dengan estimasi otomatis` |
 
 ### 5.2 Model data
 
