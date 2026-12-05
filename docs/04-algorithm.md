@@ -144,18 +144,18 @@ Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan d
 ### FW1 · `Input Order`
 
 **Input:** `namaPelanggan (teks), noWa (teks), beratKg (angka), kodeLayanan (teks), tglMasuk (tanggal)`
-**Output:** `Objek ORDER baru yang tersimpan (dengan kodeOrder otomatis dan status awal "diterima) atau pesan galat`
+**Output:** `Objek ORDER baru yang tersimpan (dengan kodeOrder otomatis dan status awal "diterima") atau pesan galat`
 
 **Flowchart**
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> A["Baca namaPelanggan, noWa, beratKg, kodeLayanan"]
+    S(["Mulai"]) --> A["Baca namaPelanggan, noWa, beratKg, kodeLayanan, tglMasuk"]
     A --> D1{"namaPelanggan kosong ATAU beratKg <= 0?"}
-    D1 -- "Ya" --> E1["Tampilkan galat: Data tidak valid"]
+    D1 -- "YA" --> E1["Tampilkan galat: Data tidak valid"]
     E1 --> Z(["Selesai"])
-    D1 -- "Tidak" --> B["Buat kodeOrder otomatis"]
-    B --> C["Simpan data dengan status = 'diterima'"]
+    D1 -- "TIDAK" --> B["Buat kodeOrder otomatis"]
+    B --> C["Simpan data dengan status = 'diterima' dan tglMasuk"]
     C --> F["Tampilkan pesan: Order berhasil dibuat"]
     F --> Z
 ```
@@ -163,14 +163,14 @@ flowchart TD
 **Pseudocode**
 
 ```text
-INPUT_ORDER(namaPelanggan, noWa, beratKg, kodeLayanan)
+INPUT_ORDER(namaPelanggan, noWa, beratKg, kodeLayanan, tglMasuk)
   JIKA namaPelanggan == "" ATAU beratKg <= 0 MAKA
     KEMBALIKAN galat "Data tidak valid"
   
   kodeOrder <- BUAT_KODE_OTOMATIS()
   status <- "diterima"
 
-  SIMPAN_KE_DATABASE(kodeOrder, namaPelanggan, noWa, beratKg, kodeLayanan, status)
+  SIMPAN_KE_DATABASE(kodeOrder, namaPelanggan, noWa, beratKg, kodeLayanan, tglMasuk, status)
 
   KEMBALIKAN "Order berhasil dibuat dengan kode: " + kodeOrder
 ```
@@ -180,7 +180,7 @@ INPUT_ORDER(namaPelanggan, noWa, beratKg, kodeLayanan)
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
 | K1 | `namaPelanggan dikosongkan` | `Muncul galat "Data tidak valid"; data tidak disimpan` | `FW1: form input wajib diisi` |
-| K2 | `beratKg diisi 0 atau minus` | `Muncul gakat "Data tidak vald"` | `FW2: perhitungan butuh berat > 0` |
+| K2 | `beratKg diisi 0 atau minus` | `Muncul galat "Data tidak valid"` | `FW2: perhitungan butuh berat > 0` |
 
 ### FW2 · `harga per kg + layanan express`
 
@@ -193,13 +193,11 @@ INPUT_ORDER(namaPelanggan, noWa, beratKg, kodeLayanan)
 flowchart TD
     S(["Mulai"]) --> A["Baca beratKg dan kodeLayanan"]
     A --> D1{"beratKg <= 0?"}
-    D1 -- "Ya" --> E1["Tampilkan galat: Berat harus lebih dari 0"]
+    D1 -- "YA" --> E1["Tampilkan galat: Berat harus lebih dari 0"]
     E1 --> Z(["Selesai"])
-    D1 -- "Tidak" --> B["totalHarga = beratKg * 6000"]
-    B --> D2{"kodeLayanan == 'EXP'?"}
-    D2 -- "YA" --> C["totalHarga = totalHarga + (beratKg * 10000)"]
+    D1 -- "TIDAK" --> B["Ambil tarifPerKg dari tabel LAYANAN berdasarkan kodeLayanan"]
+    B --> C["totalHarga = beratKg * tarifPerKg"]
     C --> F["Kembalikan totalHarga"]
-    D2 -- "TIDAK" --> F
     F --> Z
 ```
 
@@ -210,10 +208,15 @@ HITUNG_BIAYA(beratKg, kodeLayanan)
   JIKA beratKg <= 0 MAKA
     KEMBALIKAN galat "Berat tidak valid"
   
-  totalHarga <- beratKg * 6000
+  JIKA kodeLayanan == "" MAKA
+    kodeLayanan <- "REG"  // Standarisasi jika kosong (sesuai K3)
 
-  JIKA kodeLayanan == "EXP" MAKA
-    totalHarga <- totalHarga + (beratKg * 10000)
+  layanan <- CARI_LAYANAN_DI_DATABASE(kodeLayanan)
+
+  JIKA layanan == NULL MAKA
+    KEMBALIKAN galat "Layanan tidak ditemukan"
+
+  totalHarga <- beratKg * layanan.tarifPerKg
 
   KEMBALIKAN totalHarga
 ```
@@ -222,7 +225,7 @@ HITUNG_BIAYA(beratKg, kodeLayanan)
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K3 | `kodeLayanan tidak diisi (kosong)` | `Dianggap layaa=nan reguler (tidak kena biaya express)` | `FW2: standardisasi input layanan` |
+| K3 | `kodeLayanan tidak diisi (kosong)` | `Dianggap layanan reguler (tidak kena biaya express)` | `FW2: standardisasi input layanan` |
 | K4 | `beratKg berupa desimal (misal 2.5)` | `Perhitungan tetap berjalan (2.5 * 6000 = 15000)` | `Data N1 (ada berat 2,6 kg)` |
 
 ### FW3 · `cek status pakai kode order`
@@ -236,7 +239,7 @@ HITUNG_BIAYA(beratKg, kodeLayanan)
 flowchart TD
     S(["Mulai"]) --> A["Baca input kodeOrder"]
     A --> B["Cari kodeOrder di database"]
-    B --> D1{"kodeOrder ditemukan"}
+    B --> D1{"kodeOrder ditemukan?"}
     D1 -- "TIDAK" --> E1["Tampilkan galat: Kode order tidak ditemukan"]
     E1 --> Z(["Selesai"])
     D1 -- "YA" --> C["Ambil data status dari database"]
@@ -266,16 +269,16 @@ CEK_STATUS(kodeOrder)
 | K5 | `Input kode huruf kecil semua` | `Tetap ditemukan (sistem mengubah ke huruf besar)` | `Data N2 (pelanggan sering typo)` |
 | K6 | `Kode order salah ketik / tidak ada` | `Muncul galat "Kode order tidak ditemukan"` | `FW3: validasi pencarian` |
 
-### Uji tangan: FW `<isi: nomor FW yang paling rumit>`
+### Uji tangan: `FW2`
 
-Input yang dicoba: `beratKg = 3.5, kodeLayanan = "EXP" (tarif dasar 6000, express 10000)`
+Input yang dicoba: `beratKg = 3.5, kodeLayanan = "EXP" (Asumsi: di database, tarifPerKg untuk "EXP" adalah 16000)`
 
-| Langkah | `beratKg` | `kodeLayanan` | `totalHarg` |
+| Langkah | `beratKg` | `kodeLayanan` | `layanan.tarifPerKg` | `totalHarga` |
 |---|---|---|---|
-| `Baca input` | `3.5` | `"EXP"` | `-` |
-| `Cek berat > 0? (Ya)` | `3.5` | `"EXP"` | `-` |
-| `Hitung tarif dasar: 3.5 * 6000` | `3.5` | `"EXP"` | `21000` |
-| `Cek layanan == "EXP"? (Ya)` | `3.5` | `"EXP"` | `21000` |
-| `Tambah biaya express: 21000 + (3.5 * 10000)` | `3.5` | `"EXP"` | `56000` |
+| `Baca input` | `3.5` | `"EXP"` | `-` | `-` |
+| `Cek berat > 0? (Ya)` | `3.5` | `"EXP"` | `-` | `-` |
+| `Cek layanan "EXP" di database` | `3.5` | `"EXP"` | `16000` | `-` |
+| `Cek layanan ditemukan? (Ya)` | `3.5` | `"EXP"` | `16000` | `-` |
+| `Hitung: 3.5 * 16000` | `3.5` | `"EXP"` | `16000` | `56000`|
 
 Output: `totalHarga = 56000`
