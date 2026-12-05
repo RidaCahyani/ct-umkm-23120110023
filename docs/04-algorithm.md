@@ -225,9 +225,46 @@ HITUNG_BIAYA(beratKg, kodeLayanan)
 | K3 | `kodeLayanan tidak diisi (kosong)` | `Dianggap layaa=nan reguler (tidak kena biaya express)` | `FW2: standardisasi input layanan` |
 | K4 | `beratKg berupa desimal (misal 2.5)` | `Perhitungan tetap berjalan (2.5 * 6000 = 15000)` | `Data N1 (ada berat 2,6 kg)` |
 
-### FW3 · `<isi: nama fitur>`
+### FW3 · `cek status pakai kode order`
 
-`<isi: salin empat bagian seperti FW1>`
+**Input:** `kodeOrder (teks)`
+**Output:** `status (teks) dan detail pesanan, atau pesan galat`
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> A["Baca input kodeOrder"]
+    A --> B["Cari kodeOrder di database"]
+    B --> D1{"kodeOrder ditemukan"}
+    D1 -- "TIDAK" --> E1["Tampilkan galat: Kode order tidak ditemukan"]
+    E1 --> Z(["Selesai"])
+    D1 -- "YA" --> C["Ambil data status dari database"]
+    C --> F["Tampilkan status cucian"]
+    F --> Z
+```
+
+**Pseudocode**
+
+```text
+CEK_STATUS(kodeOrder)
+  JIKA kodeOrder == "" MAKA
+    KEMBALIKAN galat "Masukkan kode order"
+
+  order <- CARI_DI_DATABASE(kodeOrder)
+
+  JIKA order == NULL MAKA
+    KEMBALIKAN galat "kode order tidak ditemukan"
+
+  KEMBALIKAN order.status
+```
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K5 | `Input kode huruf kecil semua` | `Tetap ditemukan (sistem mengubah ke huruf besar)` | `Data N2 (pelanggan sering typo)` |
+| K6 | `Kode order salah ketik / tidak ada` | `Muncul galat "Kode order tidak ditemukan"` | `FW3: validasi pencarian` |
 
 ### Uji tangan: FW `<isi: nomor FW yang paling rumit>`
 
