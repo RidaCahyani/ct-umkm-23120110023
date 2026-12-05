@@ -274,7 +274,7 @@ CEK_STATUS(kodeOrder)
 Input yang dicoba: `beratKg = 3.5, kodeLayanan = "EXP" (Asumsi: di database, tarifPerKg untuk "EXP" adalah 16000)`
 
 | Langkah | `beratKg` | `kodeLayanan` | `layanan.tarifPerKg` | `totalHarga` |
-|---|---|---|---|
+|---|---|---|---|---|
 | `Baca input` | `3.5` | `"EXP"` | `-` | `-` |
 | `Cek berat > 0? (Ya)` | `3.5` | `"EXP"` | `-` | `-` |
 | `Cek layanan "EXP" di database` | `3.5` | `"EXP"` | `16000` | `-` |
