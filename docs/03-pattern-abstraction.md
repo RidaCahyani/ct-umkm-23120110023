@@ -138,34 +138,46 @@ Diagram (dianjurkan). Ganti nama entitas dan atribut:
 
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+    LAYANAN ||--o{ ORDER : "dipakai oleh"
+    ORDER {
+        string kodeOrder PK
+        string namaPelanggan
+        string noWa
+        int beratKg
+        string kodeLayanan
+        date janjiSelesai
+        string status
+        int totalHarga
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+    LAYANAN {
+        string kodeLayanan PK
+        string namaLayanan
+        int tarifPerKg
+        int estimasiHari
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+Hubungan antarentitas (satu kalimat): `Satu LAYANAN dipakai oleh banyak ORDER, dan setiap ORDER memakai satu LAYANAN`
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| `ORDER` | `kodeOrder` (PK) | `teks` | `LD-001` | `FW1, FW3, P2` |
+| `ORDER` | `namaPelanggan` | `teks` | `Pak Yanto` | `FW1, FW3` |
+| `ORDER` | `noWa` | `teks` | `628xxxxxxxxxx (disamarkan)` | `Bonus (wa.me)` |
+| `ORDER` | `beratKg` | `angka` | `5,4` | `FW1, FW2, P3` |
+| `ORDER` | `kodeLayanan` | `teks` | `REG` | `FW1, FW2` |
+| `ORDER` | `janjiSelesai` | `tanggal` | `14 Nov 2026` | `FW1, FW3, P1` |
+| `ORDER` | `status` | `teks` | `diterima, dicuci, disetrika, siap diambil` | `FW3, P1` |
+| `ORDER` | `totalHarga` | `angka` | `35500` | `FW2, P3` |
+| `LAYANAN` | `kodeLayanan` (PK) | `teks` | `REG` | `FW1, FW2` |
+| `LAYANAN` | `namaLayanan` | `teks` | `Reguler` | `FW1` |
+| `LAYANAN` | `tarifPerKg` | `angka` | `6000` | `FW2, P3` |
+| `LAYANAN` | `estimasiHari` | `angka` | `3` | `FW1, P1` |
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| `Riwayat order per pelanggan` | `Tidak ada FW1 sampai FW3 yang membutuhkannya. Pencarian memakai kodeOrder, bukan nama (P2).` |
+| `Kompensasi (potongan Rp5.000, gratis cuci)` | `FW2 hanya menghitung berat × tarifPerKg (P3). Kompensasi diputuskan pemilik per kasus.` |
+| `Antrean mesin dan catatan kondisi cucian` | `Tidak dibaca FW1 sampai FW3. Penundaan cukup terlihat lewat status (P1).` |
