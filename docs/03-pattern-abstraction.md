@@ -128,9 +128,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `Status cucian ditanyakan berulang lewat chat karena pelanggan hanya punya nota.` | `3 dari 3 kejadian tanya status yang diceritakan pemilik berisi chat berulang. 1 dari 3 narasumber (N3) tidak chat karena tidak punya nomor pemilik.` | `N1, N2, N3` | `FW3 cek status pakai kodeOrder. Atribut status.` |
+| P1 | `Status cucian ditanyakan berulang lewat chat karena pelanggan hanya punya nota.` | `3 dari 3 kejadian tanya status yang diceritakan pemilik berisi chat berulang (1 Nov, 18 Nov, 20 Nov 2026). 1 dari 3 narasumber (N3) tidak chat karena tidak punya nomor pemilik.` | `N1, N2, N3` | `FW3 cek status pakai kodeOrder. Atribut status.` |
 | P2 | `Sistem nota kertas manual rentan menyebabkan kesalahan pencatatan salah hitung berat dan data hilang.` | `2 dari 3 narasumber mengalami masalah nota kertas.` | `N1, N3 ` | `FW1 membuat kodeOrder unik (PK), bukan nama sebagai pengenal.` |
-| P3 | `Layanan express tetap memicu kecemasan dan chat berulang karena estimasi waktu tidak transparan.` | `2 dari 3 narasumber (N1, N2) menyebut layanan express memicu banyak pertanyaan status.` | `N1, N2` | `FW2 harga per kg + layanan express dengan estimasi otomatis` |
+| P3 | `Harga selalu berat × tarif per kg, dan kesalahan datang dari penulisan berat, bukan rumusnya.` | `3 dari 3 hitungan harga memakai berat × tarif per kg (11 Nov, 12 Nov, 20 Nov 2026). 2 dari 2 order express dihitung Rp16.000/kg. 1 dari 1 kejadian salah hitung (13 Okt 2026) berasal dari berat tertulis 2,6 kg padahal 6,2 kg.` | `N1, N2` | `FW2 menghitung otomatis berat × tarifPerKg. FW1 menolak berat kosong atau nol. tarifPerKg disimpan sebagai atribut.` |
 
 ### 5.2 Model data
 
@@ -139,6 +139,12 @@ Diagram (dianjurkan). Ganti nama entitas dan atribut:
 ```mermaid
 erDiagram
     LAYANAN ||--o{ ORDER : "dipakai oleh"
+    LAYANAN {
+        string kodeLayanan PK
+        string namaLayanan
+        int tarifPerKg
+        int estimasiHari
+    }
     ORDER {
         string kodeOrder PK
         string namaPelanggan
@@ -150,15 +156,10 @@ erDiagram
         string status
         int totalHarga
     }
-    LAYANAN {
-        string kodeLayanan PK
-        string namaLayanan
-        int tarifPerKg
-        int estimasiHari
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `Satu LAYANAN dipakai oleh banyak ORDER, dan setiap ORDER memakai satu LAYANAN`
+Hubungan antarentitas (satu kalimat): `Satu LAYANAN dipakai oleh banyak ORDER, dan setiap ORDER memakai tepat satu LAYANAN.`
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
@@ -167,8 +168,9 @@ Hubungan antarentitas (satu kalimat): `Satu LAYANAN dipakai oleh banyak ORDER, d
 | `ORDER` | `noWa` | `teks` | `628xxxxxxxxxx (disamarkan)` | `Bonus (wa.me)` |
 | `ORDER` | `beratKg` | `angka` | `5,4` | `FW1, FW2, P3` |
 | `ORDER` | `kodeLayanan` | `teks` | `REG` | `FW1, FW2` |
+| `ORDER` | `tglMasuk` | `tanggal` | `11 Nov 2026` | `FW1` |
 | `ORDER` | `janjiSelesai` | `tanggal` | `14 Nov 2026` | `FW1, FW3, P1` |
-| `ORDER` | `status` | `teks` | `diterima, dicuci, disetrika, siap diambil` | `FW3, P1` |
+| `ORDER` | `status` | `teks (diterima, dicuci, disetrika, siap diambil)` | `disetrika` | `FW3, P1` |
 | `ORDER` | `totalHarga` | `angka` | `32400` | `FW2, P3` |
 | `LAYANAN` | `kodeLayanan` (PK) | `teks` | `REG` | `FW1, FW2` |
 | `LAYANAN` | `namaLayanan` | `teks` | `Reguler` | `FW1` |
