@@ -153,8 +153,8 @@ flowchart TD
     S(["Mulai"]) --> A["Baca namaPelanggan, noWa, beratKg, kodeLayanan"]
     A --> D1{"namaPelanggan kosong ATAU beratKg <= 0?"}
     D1 -- "Ya" --> E1["Tampilkan galat: Data tidak valid"]
-    E1 --> X(["Selesai"])
-    D1 -- "Tidak" --> B["Buat kodeOrder otomatis (misal: LD-001)"]
+    E1 --> Z(["Selesai"])
+    D1 -- "Tidak" --> B["Buat kodeOrder otomatis"]
     B --> C["Simpan data dengan status = 'diterima'"]
     C --> F["Tampilkan pesan: Order berhasil dibuat"]
     F --> Z
@@ -184,7 +184,46 @@ INPUT_ORDER(namaPelanggan, noWa, beratKg, kodeLayanan)
 
 ### FW2 · `harga per kg + layanan express`
 
-`<isi: salin empat bagian seperti FW1>`
+**Input:** `beratKg (angka), kodeLayanan (teks)`
+**Output:** `totalHarga (angka) atau pesan galat`
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> A["Baca beratKg dan kodeLayanan"]
+    A --> D1{"beratKg <= 0?"}
+    D1 -- "Ya" --> E1["Tampilkan galat: Berat harus lebih dari 0"]
+    E1 --> Z(["Selesai"])
+    D1 -- "Tidak" --> B["totalHarga = beratKg * 6000"]
+    B --> D2{"kodeLayanan == 'EXP'?"}
+    D2 -- "YA" --> C["totalHarga = totalHarga + (beratKg * 10000)"]
+    C --> F["Kembalikan totalHarga"]
+    D2 -- "TIDAK" --> F
+    F --> Z
+```
+
+**Pseudocode**
+
+```text
+HITUNG_BIAYA(beratKg, kodeLayanan)
+  JIKA beratKg <= 0 MAKA
+    KEMBALIKAN galat "Berat tidak valid"
+  
+  totalHarga <- beratKg * 6000
+
+  JIKA kodeLayanan == "EXP" MAKA
+    totalHarga <- totalHarga + (beratKg * 10000)
+
+  KEMBALIKAN totalHarga
+```
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K3 | `kodeLayanan tidak diisi (kosong)` | `Dianggap layaa=nan reguler (tidak kena biaya express)` | `FW2: standardisasi input layanan` |
+| K4 | `beratKg berupa desimal (misal 2.5)` | `Perhitungan tetap berjalan (2.5 * 6000 = 15000)` | `Data N1 (ada berat 2,6 kg)` |
 
 ### FW3 · `<isi: nama fitur>`
 
