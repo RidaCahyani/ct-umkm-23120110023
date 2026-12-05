@@ -150,13 +150,12 @@ erDiagram
         string namaPelanggan
         string noWa
         float beratKg
-        string kodeLayanan
+        string kodeLayanan FK
         date tglMasuk
         date janjiSelesai
         string status
         int totalHarga
-    }
-    }
+    }}
 ```
 
 Hubungan antarentitas (satu kalimat): `Satu LAYANAN dipakai oleh banyak ORDER, dan setiap ORDER memakai tepat satu LAYANAN`
