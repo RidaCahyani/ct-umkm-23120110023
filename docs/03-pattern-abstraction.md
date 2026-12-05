@@ -143,8 +143,9 @@ erDiagram
         string kodeOrder PK
         string namaPelanggan
         string noWa
-        int beratKg
+        float beratKg
         string kodeLayanan
+        date tglMasuk
         date janjiSelesai
         string status
         int totalHarga
@@ -168,7 +169,7 @@ Hubungan antarentitas (satu kalimat): `Satu LAYANAN dipakai oleh banyak ORDER, d
 | `ORDER` | `kodeLayanan` | `teks` | `REG` | `FW1, FW2` |
 | `ORDER` | `janjiSelesai` | `tanggal` | `14 Nov 2026` | `FW1, FW3, P1` |
 | `ORDER` | `status` | `teks` | `diterima, dicuci, disetrika, siap diambil` | `FW3, P1` |
-| `ORDER` | `totalHarga` | `angka` | `35500` | `FW2, P3` |
+| `ORDER` | `totalHarga` | `angka` | `32400` | `FW2, P3` |
 | `LAYANAN` | `kodeLayanan` (PK) | `teks` | `REG` | `FW1, FW2` |
 | `LAYANAN` | `namaLayanan` | `teks` | `Reguler` | `FW1` |
 | `LAYANAN` | `tarifPerKg` | `angka` | `6000` | `FW2, P3` |
