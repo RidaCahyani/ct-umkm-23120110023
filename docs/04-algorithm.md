@@ -141,37 +141,48 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan di seluruh file (K1, K2, dan seterusnya). Uji tangan ditulis sekali saja, di bagian paling bawah.
 
-### FW1 · `<isi: nama fitur>`
+### FW1 · `Input Order`
 
-**Input:** `<isi: nama atribut dari 03 dan tipenya>`
-**Output:** `<isi: hasil dan pesan galat>`
+**Input:** `namaPelanggan (teks), noWa (teks), beratKg (angka), kodeLayanan (teks)`
+**Output:** `Objek ORDER baru yang tersimpan (dengan kodeOrder otomatis dan status awal "diterima) atau pesan galat`
 
 **Flowchart**
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> I["isi: baca input"]
-    I --> D1{"isi: keputusan?"}
-    D1 -- "Ya" --> A1["isi: langkah"]
-    D1 -- "Tidak" --> A2["isi: langkah"]
-    A1 --> X(["Selesai"])
-    A2 --> X
+    S(["Mulai"]) --> A["Baca namaPelanggan, noWa, beratKg, kodeLayanan"]
+    A --> D1{"namaPelanggan kosong ATAU beratKg <= 0?"}
+    D1 -- "Ya" --> E1["Tampilkan galat: Data tidak valid"]
+    E1 --> X(["Selesai"])
+    D1 -- "Tidak" --> B["Buat kodeOrder otomatis (misal: LD-001)"]
+    B --> C["Simpan data dengan status = 'diterima'"]
+    C --> F["Tampilkan pesan: Order berhasil dibuat"]
+    F --> Z
 ```
 
 **Pseudocode**
 
 ```text
-NAMA_PROSES(input)
-  isi
+INPUT_ORDER(namaPelanggan, noWa, beratKg, kodeLayanan)
+  JIKA namaPelanggan == "" ATAU beratKg <= 0 MAKA
+    KEMBALIKAN galat "Data tidak valid"
+  
+  kodeOrder <- BUAT_KODE_OTOMATIS()
+  status <- "diterima"
+
+  SIMPAN_KE_DATABASE(kodeOrder, namaPelanggan, noWa, beratKg, kodeLayanan, status)
+
+  KEMBALIKAN "Order berhasil dibuat dengan kode: " + kodeOrder
 ```
 
 **Kasus tepi**
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K1 | `<isi>` | `<isi>` | `<isi>` |
+| K1 | `namaPelanggan dikosongkan` | `Muncul galat "Data tidak valid"; data tidak disimpan` | `FW1: form input wajib diisi` |
+| K2 | `beratKg diisi 0 atau minus` | `Muncul gakat "Data tidak vald"` | `FW2: perhitungan butuh berat > 0` |
 
-### FW2 · `<isi: nama fitur>`
+### FW2 · `harga per kg + layanan express`
 
 `<isi: salin empat bagian seperti FW1>`
 
