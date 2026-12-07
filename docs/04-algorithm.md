@@ -155,7 +155,10 @@ flowchart TD
     D1 -- "YA" --> E1["Tampilkan galat: Data tidak valid"]
     E1 --> Z(["Selesai"])
     D1 -- "TIDAK" --> B["Buat kodeOrder otomatis"]
-    B --> C["Simpan data dengan status = 'diterima' dan tglMasuk"]
+    B --> C1["Ambil estimasiHari dari LAYANAN"]
+    C1 --> C2["Hitung janjiSelesai = tglMasuk + estimasiHari"]
+    C2 --> C3["Hitung totalHarga dengan FW2"]
+    C3 --> C["Simpan data (termasuk janjiSelesai & totalHarga) dengan status 'diterima'"]
     C --> F["Tampilkan pesan: Order berhasil dibuat"]
     F --> Z
 ```
@@ -170,7 +173,13 @@ INPUT_ORDER(namaPelanggan, noWa, beratKg, kodeLayanan, tglMasuk)
   kodeOrder <- BUAT_KODE_OTOMATIS()
   status <- "diterima"
 
-  SIMPAN_KE_DATABASE(kodeOrder, namaPelanggan, noWa, beratKg, kodeLayanan, tglMasuk, status)
+  layanan <- CARI_LAYANAN_DI_DATABASE(kodeLayanan)
+
+  janjiSelesai <- tglMasuk + layanan.estimasiHari
+
+  totalHarga <- HITUNG_BIAYA(beratKg, kodeLayanan)
+
+  SIMPAN_KE_DATABASE(kodeOrder, namaPelanggan, noWa, beratKg, kodeLayanan, tglMasuk, janjiSelesai, status, totalHarga)
 
   KEMBALIKAN "Order berhasil dibuat dengan kode: " + kodeOrder
 ```
