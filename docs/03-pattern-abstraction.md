@@ -163,7 +163,7 @@ Hubungan antarentitas (satu kalimat): `Satu LAYANAN dipakai oleh banyak ORDER, d
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
 | ORDER | `kodeOrder` (PK) | teks | `LD-001` | FW1, FW3, P2 |
-| ORDER | `namaPelanggan` | teks | `Pak Yanto (fiktif)` | FW1, FW3 |
+| ORDER | `namaPelanggan` | teks | `P-001` | FW1, FW3 |
 | ORDER | `noWa` | teks | `628xxxxxxxxxx (disamarkan)` | Bonus (pesan wa.me) |
 | ORDER | `beratKg` | angka | `5,4` | FW1, FW2, P3 |
 | ORDER | `kodeLayanan` | teks | `REG` | FW1, FW2 |
