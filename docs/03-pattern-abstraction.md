@@ -128,9 +128,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `Status cucian ditanyakan berulang lewat chat karena pelanggan hanya punya nota.` | `3 dari 3 kejadian tanya status yang diceritakan pemilik berisi chat berulang (1 Nov, 18 Nov, 20 Nov 2026). 1 dari 3 narasumber (N3) tidak chat karena tidak punya nomor pemilik.` | `N1, N2, N3` | `FW3 cek status pakai kodeOrder. Atribut status.` |
-| P2 | `Sistem nota kertas manual rentan menyebabkan kesalahan pencatatan salah hitung berat dan data hilang.` | `2 dari 3 narasumber mengalami masalah nota kertas.` | `N1, N3 ` | `FW1 membuat kodeOrder unik (PK), bukan nama sebagai pengenal.` |
-| P3 | `Harga selalu berat × tarif per kg, dan kesalahan datang dari penulisan berat, bukan rumusnya.` | `3 dari 3 hitungan harga memakai berat × tarif per kg (11 Nov, 12 Nov, 20 Nov 2026). 2 dari 2 order express dihitung Rp16.000/kg. 1 dari 1 kejadian salah hitung (13 Okt 2026) berasal dari berat tertulis 2,6 kg padahal 6,2 kg.` | `N1, N2` | `FW2 menghitung otomatis berat × tarifPerKg. FW1 menolak berat kosong atau nol. tarifPerKg disimpan sebagai atribut.` |
+| P1 | Status cucian ditanyakan berulang lewat chat karena pelanggan hanya punya nota. | 3 dari 3 kejadian tanya status yang diceritakan pemilik berisi chat berulang, 1 dari 3 narasumber (N3) tidak chat karena tidak punya nomor pemilik. | N1, N2, N3 | FW3 cek status pakai kodeOrder. Atribut status. |
+| P2 | Pencatatan di nota kertas dan buku besar memicu salah tulis berat serta nota hilang atau sulit dicari. | 2 dari 3 narasumber (N1, N3) mengalami nota hilang atau salah tulis. 5 dari 5 kejadian yang diceritakan N1 melibatkan nota atau buku besar. | N1, N3 | FW1 membuat kodeOrder unik (PK), bukan nama sebagai pengenal. |
+| P3 | Harga selalu berat × tarif per kg, dan kesalahan datang dari penulisan berat, bukan rumusnya. | 3 dari 3 hitungan harga memakai berat × tarif per kg. 2 dari 2 order express dihitung Rp16.000/kg. 1 dari 1 kejadian salah hitung berasal dari berat tertulis 2,6 kg padahal 6,2 kg. | N1, N2 | FW2 menghitung otomatis berat × tarifPerKg. FW1 menolak berat kosong atau nol. tarifPerKg disimpan sebagai atribut. |
 
 ### 5.2 Model data
 
@@ -150,7 +150,7 @@ erDiagram
         string namaPelanggan
         string noWa
         float beratKg
-        string kodeLayanan FK
+        string kodeLayanan
         date tglMasuk
         date janjiSelesai
         string status
@@ -162,24 +162,24 @@ Hubungan antarentitas (satu kalimat): `Satu LAYANAN dipakai oleh banyak ORDER, d
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `ORDER` | `kodeOrder` (PK) | `teks` | `LD-001` | `FW1, FW3, P2` |
-| `ORDER` | `namaPelanggan` | `teks` | `Pak Yanto` | `FW1, FW3` |
-| `ORDER` | `noWa` | `teks` | `628xxxxxxxxxx (disamarkan)` | `Bonus (wa.me)` |
-| `ORDER` | `beratKg` | `angka` | `5,4` | `FW1, FW2, P3` |
-| `ORDER` | `kodeLayanan` | `teks` | `REG` | `FW1, FW2` |
-| `ORDER` | `tglMasuk` | `tanggal` | `11 Nov 2026` | `FW1` |
-| `ORDER` | `janjiSelesai` | `tanggal` | `14 Nov 2026` | `FW1, FW3, P1` |
-| `ORDER` | `status` | `teks (diterima, dicuci, disetrika, siap diambil)` | `disetrika` | `FW3, P1` |
-| `ORDER` | `totalHarga` | `angka` | `32400` | `FW2, P3` |
-| `LAYANAN` | `kodeLayanan` (PK) | `teks` | `REG` | `FW1, FW2` |
-| `LAYANAN` | `namaLayanan` | `teks` | `Reguler` | `FW1` |
-| `LAYANAN` | `tarifPerKg` | `angka` | `6000` | `FW2, P3` |
-| `LAYANAN` | `estimasiHari` | `angka` | `3` | `FW1, P1` |
+| ORDER | `kodeOrder` (PK) | teks | `LD-001` | FW1, FW3, P2 |
+| ORDER | `namaPelanggan` | teks | `Pak Yanto (fiktif)` | FW1, FW3 |
+| ORDER | `noWa` | teks | `628xxxxxxxxxx (disamarkan)` | Bonus (pesan wa.me) |
+| ORDER | `beratKg` | angka | `5,4` | FW1, FW2, P3 |
+| ORDER | `kodeLayanan` | teks | `REG` | FW1, FW2 |
+| ORDER | `tglMasuk` | tanggal | `11 Nov 2026` | FW1 (dasar hitung janjiSelesai) |
+| ORDER | `janjiSelesai` | tanggal | `14 Nov 2026` | FW1, FW3, P1 |
+| ORDER | `status` | teks (diterima, dicuci, disetrika, siap diambil) | `disetrika` | FW3, P1 |
+| ORDER | `totalHarga` | angka | `32400` | FW2, P3 |
+| LAYANAN | `kodeLayanan` (PK) | teks | `REG` | FW1, FW2 |
+| LAYANAN | `namaLayanan` | teks | `Reguler` | FW1 |
+| LAYANAN | `tarifPerKg` | angka | `6000` | FW2, P3 |
+| LAYANAN | `estimasiHari` | angka | `3` | FW1 |
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan (tunjuk data, pola, atau FW) |
 |---|---|
-| `Riwayat order per pelanggan` | `Tidak ada FW1 sampai FW3 yang membutuhkannya. Pencarian memakai kodeOrder, bukan nama (P2).` |
-| `Kompensasi (potongan Rp5.000, gratis cuci)` | `FW2 hanya menghitung berat × tarifPerKg (P3). Kompensasi diputuskan pemilik per kasus.` |
-| `Antrean mesin dan catatan kondisi cucian` | `Tidak dibaca FW1 sampai FW3. Penundaan cukup terlihat lewat status (P1).` |
+| Riwayat order per pelanggan | Tidak ada FW1 sampai FW3 yang membutuhkannya. Pencarian memakai kodeOrder, bukan nama, karena nama sama pernah menyebabkan cucian tertukar (P2) |
+| Kompensasi (potongan Rp5.000, gratis cuci) | FW2 hanya menghitung berat × tarifPerKg (P3). Kompensasi diputuskan pemilik per kasus (N1) |
+| Antrean mesin dan catatan kondisi cucian | Tidak dibaca FW1 sampai FW3. Penundaan cukup terlihat lewat status (P1) |
