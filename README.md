@@ -208,12 +208,12 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<isi: nama tool>` |
-| Saya pakai untuk | `<isi: misalnya menyusun pertanyaan wawancara, mengecek pseudocode, menulis kode awal FW2>` |
-| Tidak saya pakai untuk | `<isi: misalnya mengarang jawaban narasumber atau data transaksi>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi: misalnya 6 entri / 3 kesalahan>` |
+| Tool AI yang saya pakai | `DeepSeek dan Claude` |
+| Saya pakai untuk | `Menyusun pertanyaan wawancara, memeriksa sintaks flowchartmermaid dan meminta saran untuk menyederhanakan moodel data (ERD)` |
+| Tidak saya pakai untuk | `Mengarang jawaban narasumber (N1, N2, N3)` |
+| Jumlah entri journal / kesalahan AI ditemukan | `5 entri / 4 kesalahan` |
 
-Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
+Pernyataan: `Saya menyatakan bahwa kedua AI yang saya gunakan hanyan untuk menyusun pertanyaan wawancara dan beberapa yang sudah saya jelaskan di "Saya pakai untuk" seluruh data wawancara merupakan data nyata dari lapangan (dengan nama yang disamarkan). saya cukup memahami isi repo saya sendiri dan mampu menjelaskannya tanpa AI`
 
 ## 12. Privasi
 
