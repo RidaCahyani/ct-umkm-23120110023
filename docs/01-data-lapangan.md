@@ -143,7 +143,7 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.2 Sumber dan izin
 
-`Wawancara 3 narasumber pada minggu PTS-4. N1 (pemilik) diwawancarai tatap muka (±20 menit), sedangkan N2 dan N3 (pelanggan) via WhatsApp (±10–15 menit). Semua memberikan izin lisan (Izin: ya (lisan)). Nama lengkap dan nomor HP tidak disalin; narasumber disamarkan menjadi N1, N2, dan N3.`
+`Wawancara 3 narasumber pada minggu PTS-4. N1 (pemilik) diwawancarai tatap muka (±20 menit) dan memberikan izin lisan, sedangkan N2 dan N3 (pelanggan) via WhatsApp (±10–15 menit) dan memberikan izin tertulis di chat. Nama lengkap dan nomor HP tidak disalin; narasumber disamarkan menjadi N1, N2, dan N3.`
 
 ### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
 
