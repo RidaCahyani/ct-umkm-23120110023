@@ -131,5 +131,5 @@ flowchart TD
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
 | 1. `Penerimaan cucian` | `N1: Pernah salah menulis berat (2,6 kg jadi 6,2 kg). N2, N3: Hanya diberi nota kertas saja yang bertulis nama tanpa kode.` |
-| 2. `Pengerjaan dan janji` | `N1: Mesin antre menyebabkan cucian telat selesai dan pemilik lupa mengabari pelanggan. N2: Pelanggan tidak tahu status proses 9sedang antre, dicuci, atau disetrika).` |
+| 2. `Pengerjaan dan janji` | `N1: Mesin antre menyebabkan cucian telat selesai dan pemilik lupa mengabari pelanggan. N2: Pelanggan tidak tahu status proses (sedang antre, dicuci, atau disetrika).` |
 | 3. `Pemberitahuan status dan pengambilan` | `N1: Ada 7 pelanggan bertanya status dalam sehari; chat baru dibalas 40 menit karena sibuk. N2: Harus chat 3 kali untuk tahu kepastian selesai. N3: Terpaksa datang langsung karena tidak punya nomor WA.` |
