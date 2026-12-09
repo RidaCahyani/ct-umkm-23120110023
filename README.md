@@ -36,9 +36,9 @@ Jalur yang saya pilih: `narasumber`
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `pemilik` | `pemilik UMKM sejenis kasus saya` | `tatap muka, PTS−4` | `selesai, lihat docs/01` |
-| N2 | `pelanggan tetap` | `Pengguna layanan laundry` | `chat whatsapp, PTS-04` | `selesai, lihat docs/01` |
-| N3 | `pelanggan langganan` | `Pengguna layanan laundry` | `chat whatsapp, PTS-04` | `selesai, lihat docs/01` |
+| N1 | `pemilik` | `pemilik UMKM sejenis kasus saya` | `tatap muka, PTS-4` | `selesai, lihat docs/01` |
+| N2 | `pelanggan tetap` | `Pengguna layanan laundry` | `chat whatsapp, PTS-4` | `selesai, lihat docs/01` |
+| N3 | `pelanggan langganan` | `Pengguna layanan laundry` | `chat whatsapp, PTS-4` | `selesai, lihat docs/01` |
 
 Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
 
@@ -209,11 +209,11 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 | | |
 |---|---|
 | Tool AI yang saya pakai | `DeepSeek dan Claude` |
-| Saya pakai untuk | `Menyusun pertanyaan wawancara, memeriksa sintaks flowchartmermaid dan meminta saran untuk menyederhanakan moodel data (ERD)` |
+| Saya pakai untuk | `Menyusun pertanyaan wawancara, memeriksa sintaks Flowchart Mermaid dan meminta saran untuk menyederhanakan model data (ERD)` |
 | Tidak saya pakai untuk | `Mengarang jawaban narasumber (N1, N2, N3)` |
 | Jumlah entri journal / kesalahan AI ditemukan | `5 entri / 4 kesalahan` |
 
-Pernyataan: `Saya menyatakan bahwa kedua AI yang saya gunakan hanyan untuk menyusun pertanyaan wawancara dan beberapa yang sudah saya jelaskan di "Saya pakai untuk" seluruh data wawancara merupakan data nyata dari lapangan (dengan nama yang disamarkan). saya cukup memahami isi repo saya sendiri dan mampu menjelaskannya tanpa AI`
+Pernyataan: `Saya menyatakan bahwa kedua AI yang saya gunakan hanya untuk menyusun pertanyaan wawancara dan beberapa yang sudah saya jelaskan di "Saya pakai untuk" seluruh data wawancara merupakan data nyata dari lapangan (dengan nama yang disamarkan). Saya cukup memahami isi repo saya sendiri dan mampu menjelaskannya tanpa AI`
 
 ## 12. Privasi
 

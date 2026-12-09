@@ -203,7 +203,7 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 
 **Penilaian saya:** `kurang`
 
-**Koreksi & alasan:** `AI awalnya memberikan Root node yang terlalu umum dan hanya berfokus pada kerugian pelanggan, padahal berdasarkan kasus No.2 di bank kasus letak masalah utamanya adalah pemilik laundry yang kehilangan waktu karena harus terus membalas chat. Saya mengoreksi Root node menjadi: "pelanggan laundry terus menanyakan status cucian lewat chat dan telepon, sehingga pemilik kehilangan waktu kerja untuk membalasnya, terutama di pagi dan siang haru saat banyak cucian jatuh tempo. selain itu, AI juga sempat memberi saran struktur penomoran kurang rapi, jadi saya mengoreksinya dengan menggunakan format R, A, B, C, A1, A11 agar hierarki level 1, 2 dan 3 terlihat jelas dan memenuhi syarat penilaian dosen. dipakai di Kode Mermaid yang sudah dikoreksi menggunakan kalimat Root baru sekarang digunakan di 02-decomposition.md bagian 5.2 dan diperkuat dengan tabel bukti wawancara N1, N2, N3 di bagian 5.3 `
+**Koreksi & alasan:** `AI awalnya memberikan Root node yang terlalu umum dan hanya berfokus pada kerugian pelanggan, padahal berdasarkan kasus No.2 di bank kasus letak masalah utamanya adalah pemilik laundry yang kehilangan waktu karena harus terus membalas chat. Saya mengoreksi Root node menjadi: "pelanggan laundry terus menanyakan status cucian lewat chat dan telepon, sehingga pemilik kehilangan waktu kerja untuk membalasnya, terutama di pagi dan siang hari saat banyak cucian jatuh tempo. selain itu, AI juga sempat memberi saran struktur penomoran kurang rapi, jadi saya mengoreksinya dengan menggunakan format R, A, B, C, A1, A11 agar hierarki level 1, 2 dan 3 terlihat jelas dan memenuhi syarat penilaian dosen. dipakai di Kode Mermaid yang sudah dikoreksi menggunakan kalimat Root baru sekarang digunakan di 02-decomposition.md bagian 5.2 dan diperkuat dengan tabel bukti wawancara N1, N2, N3 di bagian 5.3 `
 
 **Pilar CT:** `Decomposition`
 
@@ -235,11 +235,11 @@ Salin blok di bawah ini untuk setiap entri. Nomori berurutan (J01, J02, dan sete
 
 > (tool AI: `DeepSeek`) `Tolong buatkan kode Mermaid flowchart untuk fitur hitung biaya laundry (FW2). Inputnya beratKg dan kodeLayanan (REG/EXP). Kalau EXP tambah 10000/kg. Outputnya totalHarga.`
 
-**Ringkasan jawaban AI:** `AI memberikan kode mermaid dengan sturktur node yang benar (Mulai, keputusan, perhitungan, selesai) namun, pada belah ketupat keputusan AI tidak ada mencatumkan label "YA" dan "TIDAK" pada cabang panahnya. Maka AI juga tidak membuat validasi untuk input beratKg yang kurang dari atau sama dengan nol`
+**Ringkasan jawaban AI:** `AI memberikan kode mermaid dengan struktur node yang benar (Mulai, keputusan, perhitungan, selesai) namun, pada belah ketupat keputusan AI tidak ada mencantumkan label "YA" dan "TIDAK" pada cabang panahnya. Maka AI juga tidak membuat validasi untuk input beratKg yang kurang dari atau sama dengan nol`
 
 **Penilaian saya:** `kurang`
 
-**Koreksi & alasan:** `di 04-algorithm.md bagian 2.2 mewajibkan setiap keputusan memiliki 2 cabang berlabel "YA" dan "TIDAK" agar tidak ada bug yang tersembunyi. Saya melakukan pengoreksian kode dengan menambahkan D1 -- "YA" --> ... dan D1 -- "TIDAK" --> ... Saya juga menambahkan node keputusan yaitu beratKh <= 0? sebagai kasus tepi (k1) karena berat tidak mungkin negatif, dipakai kode mermaid yang sudah dikoreksi di 04-algorithm.md bagian FW2`
+**Koreksi & alasan:** `di 04-algorithm.md bagian 2.2 mewajibkan setiap keputusan memiliki 2 cabang berlabel "YA" dan "TIDAK" agar tidak ada bug yang tersembunyi. Saya melakukan pengoreksian kode dengan menambahkan D1 -- "YA" --> ... dan D1 -- "TIDAK" --> ... Saya juga menambahkan node keputusan yaitu beratKg <= 0? sebagai kasus tepi (k1) karena berat tidak mungkin negatif, dipakai kode mermaid yang sudah dikoreksi di 04-algorithm.md bagian FW2`
 
 **Pilar CT:** `Algorithm Design`
 
